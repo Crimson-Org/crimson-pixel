@@ -1,4 +1,5 @@
 #include "adjustments/adjustments.h"
+#include "common/widgets/menu-opening.h"
 #include "editor.h"
 #include "lang/en.h"
 
@@ -245,12 +246,12 @@ static void close_context_menu(GtkPopover *popover) {
 }
 
 void show_context_menu(GtkWidget *parent, GMenuModel *model, double x, double y) {
-	GtkWidget *popover = gtk_popover_menu_new_from_model(model);
+	GtkWidget *popover = gtk_popover_menu_new_from_model_full(model, GTK_POPOVER_MENU_NESTED);
 	gtk_widget_set_parent(popover, parent);
 	gtk_popover_set_has_arrow(GTK_POPOVER(popover), FALSE);
 	gtk_popover_set_position(GTK_POPOVER(popover), GTK_POS_BOTTOM);
 	gtk_widget_set_halign(popover, GTK_ALIGN_START);
 	gtk_popover_set_pointing_to(GTK_POPOVER(popover), &(GdkRectangle){(int)x, (int)y, 1, 1});
 	g_signal_connect(popover, "closed", G_CALLBACK(close_context_menu), NULL);
-	gtk_popover_popup(GTK_POPOVER(popover));
+	pop_up_menu(popover);
 }
