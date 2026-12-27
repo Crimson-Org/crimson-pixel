@@ -8,12 +8,10 @@
 	<description>
 		<p>An editor for photos, illustrations and pixel art with layers, adjustments and Photoshop files.</p>
 	</description>
-	<developer id="io.github.CrimsonOrg">
+	<developer id="io.github.crimsonorg">
 		<name>Crimson</name>
 	</developer>
-	<releases>
-		<release version="0.1.0" date="2026-10-18"/>
-	</releases>
+	<url type="homepage">https://github.com/Crimson-Org/crimson-pixel</url>
 	<launchable type="desktop-id">io.github.CrimsonOrg.CrimsonPixel.desktop</launchable>
 	<provides>
 		<binary>crimson-pixel</binary>

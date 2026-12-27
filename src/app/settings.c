@@ -79,15 +79,13 @@ static int read_setting(GKeyFile *file, const SettingEntry *entry) {
 }
 
 void load_settings(Settings *settings, const char *path) {
-	g_autoptr(GKeyFile) file = g_key_file_new();
-	g_key_file_load_from_file(file, path, G_KEY_FILE_NONE, NULL);
+	g_autoptr(GKeyFile) file = load_key_file(path, G_KEY_FILE_NONE);
 	for (guint index = 0; index < SETTING_ENTRY_COUNT; index++)
 		*get_setting_value(settings, &SETTING_ENTRIES[index]) = read_setting(file, &SETTING_ENTRIES[index]);
 }
 
 void save_settings(const Settings *settings, const char *path) {
-	g_autoptr(GKeyFile) file = g_key_file_new();
-	g_key_file_load_from_file(file, path, G_KEY_FILE_KEEP_COMMENTS, NULL);
+	g_autoptr(GKeyFile) file = load_key_file(path, G_KEY_FILE_KEEP_COMMENTS);
 	for (guint index = 0; index < SETTING_ENTRY_COUNT; index++) {
 		const SettingEntry *entry = &SETTING_ENTRIES[index];
 		int value = *get_setting_value((Settings *)settings, entry);
@@ -99,7 +97,6 @@ void save_settings(const Settings *settings, const char *path) {
 	save_key_file(file, path);
 }
 
-/* The checkerboard cell size in screen pixels */
 const Settings *get_default_settings(void) {
 	static Settings defaults;
 	static gsize ready;
@@ -111,6 +108,7 @@ const Settings *get_default_settings(void) {
 	return &defaults;
 }
 
+/* The checkerboard cell size in screen pixels */
 int get_checker_size(const Settings *settings) {
 	return CHECKER_PIXELS[settings->checker_size];
 }

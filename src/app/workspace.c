@@ -35,10 +35,8 @@ static char *get_workspace_path(void) {
 }
 
 static GKeyFile *load_workspaces(void) {
-	GKeyFile *file = g_key_file_new();
 	g_autofree char *path = get_workspace_path();
-	g_key_file_load_from_file(file, path, G_KEY_FILE_NONE, NULL);
-	return file;
+	return load_key_file(path, G_KEY_FILE_NONE);
 }
 
 static void store_workspaces(GKeyFile *file) {
